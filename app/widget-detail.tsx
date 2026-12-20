@@ -74,7 +74,7 @@ export default function WidgetDetail() {
     } catch {
       // Handle error silently
     }
-  }, [wordIds, currentLanguage, checkSavedWords]);
+  }, [wordIds, checkSavedWords]);
 
   useEffect(() => {
     loadWords();
@@ -123,7 +123,7 @@ export default function WidgetDetail() {
       } else {
         Alert.alert('Thông báo', 'Từ này không có audio');
       }
-    } catch (error) {
+    } catch {
       Alert.alert('Lỗi', 'Không thể phát âm thanh');
       setIsPlaying(false);
     }
