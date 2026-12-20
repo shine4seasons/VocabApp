@@ -17,11 +17,8 @@ export interface Word {
 }
 
 // Legacy support - separate types for backward compatibility
-export interface EnglishWord extends Word {
-}
-
-export interface ChineseWord extends Word {
-}
+export type EnglishWord = Word;
+export type ChineseWord = Word;
 
 // Storage keys
 export const STORAGE_KEYS = {
@@ -70,19 +67,19 @@ export interface WidgetSettings {
 export interface DictionaryAPIResponse {
   word: string;
   phonetic?: string;
-  phonetics: Array<{
+  phonetics: {
     text?: string;
     audio?: string;
-  }>;
-  meanings: Array<{
+  }[];
+  meanings: {
     partOfSpeech: string;
-    definitions: Array<{
+    definitions: {
       definition: string;
       example?: string;
       synonyms?: string[];
       antonyms?: string[];
-    }>;
-  }>;
+    }[];
+  }[];
 }
 
 // Word Lookup Result
@@ -90,11 +87,11 @@ export interface WordLookupResult {
   word: string;
   phonetic: string;
   audioUrl: string;
-  meanings: Array<{
+  meanings: {
     partOfSpeech: string;
     definition: string;
     example: string;
-  }>;
+  }[];
 }
 
 // HSK Raw Data (from JSON)

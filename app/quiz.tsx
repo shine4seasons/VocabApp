@@ -50,7 +50,7 @@ export default function Quiz() {
               scrollRef.current?.scrollTo({ y: offset, animated: true });
             });
           }
-        } catch (_e) {
+        } catch {
           // Ignore measurement errors
         }
       }, 50);
@@ -68,13 +68,12 @@ export default function Quiz() {
   }, []);
 
   useEffect(() => {
-    loadLanguage();
     return () => {
       if (sound) {
         sound.unloadAsync();
       }
     };
-  }, [sound, loadLanguage]);
+  }, [sound]);
 
   const loadWords = useCallback(async () => {
     const allWords = await getSavedWords(currentLanguage);
@@ -87,13 +86,19 @@ export default function Quiz() {
     }
   }, [currentLanguage]);
 
-  const loadLanguage = useCallback(async () => {
-    try {
+  useEffect(() => {
+    let active = true;
+    async function initialize() {
       const settings = await getAppSettings();
-      if (settings) setCurrentLanguage(settings.language);
-    } catch (error) {
-      console.error('Error loading language:', error);
+      const language = settings?.language ?? 'english';
+      const saved = await getSavedWords(language);
+      if (active) {
+        setCurrentLanguage(language);
+        setWords(shuffleWords(saved ?? []));
+      }
     }
+    initialize().catch(error => console.error('Error loading quiz:', error));
+    return () => { active = false; };
   }, []);
 
   const playAudio = async () => {

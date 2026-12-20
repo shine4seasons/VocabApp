@@ -49,7 +49,7 @@ export default function Settings() {
               Alert.alert('Thành công', 'Đã đổi ngôn ngữ học!', [
                 { text: 'OK', onPress: () => router.back() }
               ]);
-            } catch (error) {
+            } catch {
               Alert.alert('Lỗi', 'Không thể đổi ngôn ngữ');
             }
           }
